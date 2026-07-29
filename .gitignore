@@ -1,0 +1,24 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+EnterpriseHRMS.API/wwwroot/uploads/*
+!EnterpriseHRMS.API/wwwroot/uploads/.gitkeep
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Environment
+.env
+
+# IDE
+.vs/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

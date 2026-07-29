@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore
+        working-directory: EnterpriseHRMS.API
+
+      - name: Build
+        run: dotnet build --no-restore
+        working-directory: EnterpriseHRMS.API
+
+      - name: Test
+        run: dotnet test --no-build
+        working-directory: EnterpriseHRMS.API
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install
+        run: npm install
+        working-directory: EnterpriseHRMS.UI
+
+      - name: Build
+        run: npm run build
+        working-directory: EnterpriseHRMS.UI

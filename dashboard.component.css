@@ -1,0 +1,9 @@
+.dark-theme {
+  background: #1f1f1f;
+  color: white;
+}
+
+.dark-theme .card {
+  background: #2f2f2f;
+  color: white;
+}
